@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/isatimur/invoice-md/security/advisories/new
+    about: Report a security problem privately. Please do not open a public issue.
+  - name: Schema and rounding rules
+    url: https://github.com/isatimur/invoice-md/blob/main/references/schema.md
+    about: Every field, and how invoice-md rounds money.

@@ -5,10 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>invoice-md · rough notes to a clean invoice</title>
 <meta name="description" content="invoice-md is an agent skill that turns rough notes into a clean invoice, quote or credit note you print to PDF. Exact cent maths, five print themes, open source.">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="invoice-md">
-<meta property="og:description" content="Rough notes in. A clean invoice, quote or credit note out.">
-<meta property="og:image" content="shots/studio-invoice-eur.png">
+<link rel="canonical" href="https://isatimur.github.io/invoice-md/">
+<meta name="theme-color" content="#f4f1e8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="invoice-md">
+<meta property="og:title" content="invoice-md · rough notes to a clean invoice">
+<meta property="og:description" content="An open-source agent skill that turns rough notes into a clean invoice, quote or credit note you print to PDF. Exact cent maths, five print themes.">
+<meta property="og:url" content="https://isatimur.github.io/invoice-md/">
+<meta property="og:image" content="https://isatimur.github.io/invoice-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="invoice-md: rough notes in, a clean invoice out. A real invoice rendered in the Studio theme.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="invoice-md · rough notes to a clean invoice">
+<meta name="twitter:description" content="An open-source agent skill that turns rough notes into a clean invoice, quote or credit note you print to PDF.">
+<meta name="twitter:image" content="https://isatimur.github.io/invoice-md/og.png">
+<meta name="twitter:image:alt" content="invoice-md: rough notes in, a clean invoice out. A real invoice rendered in the Studio theme.">
 <style>
 :root {
   --paper: #f4f1e8;
@@ -189,9 +204,11 @@ footer nav { display: flex; flex-wrap: wrap; gap: 22px; }
 @media (max-width: 1080px) {
   .themes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+@media (max-width: 720px) {
+  .nav a:not(.gh) { display: none; }
+}
 @media (max-width: 900px) {
   :root { --gut: 20px; }
-  .nav { display: none; }
   .hero { padding: 44px 0 48px; }
   .hero .wrap { grid-template-columns: 1fr; gap: 36px; }
   .stack { height: auto; aspect-ratio: 1 / 1.05; }
@@ -202,7 +219,6 @@ footer nav { display: flex; flex-wrap: wrap; gap: 22px; }
   .facts { grid-template-columns: 1fr 1fr; }
   .facts div:nth-child(3) { padding-left: 0; border-left: 0; }
   .facts div:nth-child(n+3) { border-top: 1px solid var(--rule); }
-  .themes { grid-template-columns: 1fr 1fr; }
   .ledger thead { display: none; }
   .ledger tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
   .ledger td { padding: 0; border: 0; }
@@ -210,9 +226,16 @@ footer nav { display: flex; flex-wrap: wrap; gap: 22px; }
   .ledger td.amt { order: 2; text-align: left; }
   .ledger td.theme-cell { order: 3; text-align: right; }
   .ledger td.go { order: 4; grid-column: 1 / -1; text-align: left; margin-top: 6px; }
-  .code pre { padding-right: 14px; }
+  .code pre { padding-right: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
   .copy { position: static; margin-top: 10px; color: var(--ink); border-color: var(--ink); }
   .disclaimer p { font-size: 19px; }
+  .stack { max-width: 620px; }
+}
+@media (max-width: 560px) {
+  .themes { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+  .facts { grid-template-columns: 1fr; }
+  .facts div, .facts div + div { padding: 14px 0; border-left: 0; }
+  .facts div + div { border-top: 1px solid var(--rule); }
 }
 </style>
 </head>
@@ -220,13 +243,13 @@ footer nav { display: flex; flex-wrap: wrap; gap: 22px; }
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="mark" href="#top"><img src="assets/favicon.svg" alt="">invoice-md</a>
+    <a class="mark" href="#top"><img src="favicon.svg" alt="">invoice-md</a>
     <nav class="nav" aria-label="Sections">
       <a href="#how">How it works</a>
       <a href="#install">Install</a>
       <a href="#themes">Themes</a>
       <a href="#examples">Examples</a>
-      <a href="https://github.com/isatimur/invoice-md">GitHub</a>
+      <a class="gh" href="https://github.com/isatimur/invoice-md">GitHub</a>
     </nav>
   </div>
 </header>
@@ -239,7 +262,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 22px; }
       <h1>Tell your coding agent what you billed. Get a <em>clean invoice</em> you can print to PDF.</h1>
       <div class="notes" aria-label="Example notes">
         <span class="label">Your notes</span>
-        <p>invoice Harbour &amp; Finch for 12h design at 80/h, plus 300 for the font licence, 23% VAT, net 30</p>
+        <p>invoice Harbour &amp; Finch for 12h design at 80/h, 300 for the font licence, packaging files 145 less 10%, 23% VAT, net 30</p>
         <span class="arrow">→ INV-2026-0042 · €1,710.32, exact to the cent</span>
       </div>
       <div class="hero-cta">
@@ -247,7 +270,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 22px; }
         <a class="btn ghost" href="#examples">See examples</a>
       </div>
     </div>
-    <div class="stack" aria-label="Three invoices made with invoice-md">
+    <div class="stack" role="group" aria-label="Three invoices made with invoice-md">
       <figure><img src="shots/copywriter-quote-gbp.png" width="1191" height="1685" alt="A quote in the Ledger theme, in pounds sterling" loading="eager"></figure>
       <figure><img src="shots/photographer-two-rates-eur.png" width="1191" height="1685" alt="A German invoice in the Swiss theme with two VAT rates" loading="eager"></figure>
       <figure><img src="shots/studio-invoice-eur.png" width="1191" height="1685" alt="A designer's invoice in the Studio theme, marked paid" loading="eager"><figcaption>Real output. Rendered from the JSON in examples/.</figcaption></figure>
@@ -317,7 +340,7 @@ ok quote Q-2026-014, 3 lines,
         <header><h3>Any agent, with skills.sh</h3><span class="label">1 command</span></header>
         <div class="body">
           <div class="code"><pre><span class="p">$ </span>npx skills add isatimur/invoice-md</pre><button class="copy" type="button" data-copy="npx skills add isatimur/invoice-md">Copy</button></div>
-          <p>Or clone the repo and run <code>node bin/invoice-md.mjs --help</code>.</p>
+          <p>Or clone the repo and run <code>node scripts/invoice-md.mjs --help</code>.</p>
         </div>
       </article>
     </div>
@@ -340,11 +363,11 @@ ok quote Q-2026-014, 3 lines,
       </div>
     </div>
     <div class="themes">
-      <div class="theme"><a href="examples/theme-swiss.html"><img src="shots/theme-swiss.png" width="1191" height="1685" alt="Swiss theme" loading="lazy"><h3>swiss</h3></a><p>Grotesk on a strict grid. One red rule. The safe default.</p></div>
-      <div class="theme"><a href="examples/theme-ledger.html"><img src="shots/theme-ledger.png" width="1191" height="1685" alt="Ledger theme" loading="lazy"><h3>ledger</h3></a><p>Serif, small caps, ruled lines, a double-underlined total.</p></div>
-      <div class="theme"><a href="examples/theme-studio.html"><img src="shots/theme-studio.png" width="1191" height="1685" alt="Studio theme" loading="lazy"><h3>studio</h3></a><p>Heavy display type and one loud colour. For creatives.</p></div>
-      <div class="theme"><a href="examples/theme-terminal.html"><img src="shots/theme-terminal.png" width="1191" height="1685" alt="Terminal theme" loading="lazy"><h3>terminal</h3></a><p>Monospace, key-value blocks, ISO currency codes.</p></div>
-      <div class="theme"><a href="examples/theme-soft.html"><img src="shots/theme-soft.png" width="1191" height="1685" alt="Soft theme" loading="lazy"><h3>soft</h3></a><p>Quiet and airy, with a rounded totals panel.</p></div>
+      <div class="theme"><a href="examples/theme-swiss.html"><img src="shots/theme-swiss.png" width="1191" height="1685" alt="The sample studio invoice in the Swiss theme" loading="lazy"><h3>swiss</h3></a><p>Grotesk on a strict grid. One red rule. The safe default.</p></div>
+      <div class="theme"><a href="examples/theme-ledger.html"><img src="shots/theme-ledger.png" width="1191" height="1685" alt="The sample studio invoice in the Ledger theme" loading="lazy"><h3>ledger</h3></a><p>Serif, small caps, ruled lines, a double-underlined total.</p></div>
+      <div class="theme"><a href="examples/theme-studio.html"><img src="shots/theme-studio.png" width="1191" height="1685" alt="The sample studio invoice in the Studio theme" loading="lazy"><h3>studio</h3></a><p>Heavy display type and one loud colour. For creatives.</p></div>
+      <div class="theme"><a href="examples/theme-terminal.html"><img src="shots/theme-terminal.png" width="1191" height="1685" alt="The sample studio invoice in the Terminal theme" loading="lazy"><h3>terminal</h3></a><p>Monospace, key-value blocks, ISO currency codes.</p></div>
+      <div class="theme"><a href="examples/theme-soft.html"><img src="shots/theme-soft.png" width="1191" height="1685" alt="The sample studio invoice in the Soft theme" loading="lazy"><h3>soft</h3></a><p>Quiet and airy, with a rounded totals panel.</p></div>
     </div>
   </div>
 </section>
@@ -384,10 +407,13 @@ ok quote Q-2026-014, 3 lines,
 
 <footer>
   <div class="wrap">
-    <span>invoice-md · MIT licence</span>
+    <span>invoice-md · MIT licence · <a href="https://github.com/isatimur/invoice-md/blob/main/CHANGELOG.md">Changelog</a></span>
     <nav aria-label="Links">
       <a href="https://github.com/isatimur/invoice-md">github.com/isatimur/invoice-md</a>
-      <a href="https://github.com/isatimur/presentation-md">Sister project: presentation-md</a>
+      <span class="more">More agent skills:
+        <a href="https://github.com/isatimur/presentation-md">presentation-md</a> ·
+        <a href="https://github.com/isatimur/menu-md">menu-md</a> ·
+        <a href="https://github.com/isatimur/certificate-md">certificate-md</a></span>
     </nav>
   </div>
 </footer>

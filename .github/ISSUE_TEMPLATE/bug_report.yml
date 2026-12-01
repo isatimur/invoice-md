@@ -1,0 +1,48 @@
+name: Bug report
+description: A wrong total, a broken render, an install that fails, or anything else that does not work.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please remove real names, tax IDs and bank details from anything you paste.
+        For a security problem, use a [private report](https://github.com/isatimur/invoice-md/security/advisories/new) instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What did you do, what did you expect, and what did you get?
+    validations:
+      required: true
+  - type: textarea
+    id: json
+    attributes:
+      label: Invoice JSON
+      description: The smallest JSON file that shows the problem, with invented details.
+      render: json
+  - type: textarea
+    id: output
+    attributes:
+      label: Command and output
+      description: The exact command, and what it printed.
+      render: shell
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install invoice-md?
+      options:
+        - Claude Code plugin
+        - npx skills add
+        - git clone
+        - npm
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versions
+      description: invoice-md version or commit, Node version (`node -v`) and operating system.
+      placeholder: invoice-md 0.1.0, Node 22.11.0, macOS 15
+    validations:
+      required: true

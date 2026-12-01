@@ -7,6 +7,8 @@ The full JSON Schema is `schema/invoice.schema.json`. This page explains it in p
 Write every amount, quantity and rate as a **decimal string**: `"80.00"`, `"26.5"`, `"0.085"`, `"23"`.
 Plain JSON numbers also work (`80`, `33.33`), but strings are safest.
 Never use commas, currency signs or exponents: `"1,200"`, `"€80"` and `"1e3"` are errors.
+Amounts of money (`amountPaid`, a fixed `discount`, every `totals` value) may not have more decimals than the currency: 2 for EUR, 0 for JPY, 3 for BHD and KWD.
+Only `unitPrice`, `quantity` and `taxRate` may have more.
 
 ### Rounding
 

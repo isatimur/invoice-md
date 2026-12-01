@@ -1,0 +1,21 @@
+name: Feature request
+description: A field, a theme, a currency rule or a command you need.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need to do?
+      description: Describe the invoice, quote or credit note you are trying to make, and what stops you today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How could invoice-md help? A JSON snippet or a sketch is welcome.
+  - type: textarea
+    id: rules
+    attributes:
+      label: Local rules
+      description: If a country's invoicing rule drives this, name the country and link to the rule. invoice-md formats documents; it does not give tax advice.
