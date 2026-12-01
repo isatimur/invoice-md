@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>invoice-md social preview</title>
+<!-- Source for site/og.png (1280x640). Render with: node scripts/og/render.mjs -->
+<style>
+:root {
+  --paper: #f4f1e8;
+  --ink: #16181d;
+  --ink-2: #4a4d55;
+  --carbon: #2c44c4;
+  --carbon-soft: #dfe3f7;
+  --serif: "Iowan Old Style", "Charter", "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --sans: "Inter", "Helvetica Neue", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  width: 1280px; height: 640px; overflow: hidden; position: relative;
+  background: var(--paper);
+  background-image: linear-gradient(to bottom, transparent 31px, rgb(44 68 196 / 0.07) 32px);
+  background-size: 100% 32px;
+  color: var(--ink);
+  font-family: var(--sans);
+}
+.frame { position: absolute; inset: 28px; border: 1.5px solid var(--ink); }
+.copy { position: absolute; left: 76px; top: 74px; width: 610px; }
+.mark { display: flex; align-items: center; gap: 16px; font: 600 40px/1 var(--mono); letter-spacing: -0.02em; }
+.mark img { width: 40px; height: 40px; }
+.label { margin-top: 44px; font: 500 17px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+h1 { margin: 18px 0 0; font: 400 62px/1.04 var(--serif); letter-spacing: -0.02em; }
+h1 em { color: var(--carbon); }
+.notes {
+  margin-top: 36px; padding: 16px 20px; width: 560px;
+  background: #fffdf6; border: 1.5px solid var(--ink); box-shadow: 6px 6px 0 var(--carbon-soft);
+  font: 18px/1.5 var(--mono);
+}
+.notes .out { color: var(--carbon); margin-top: 6px; }
+.sheet {
+  position: absolute; right: 70px; top: 64px; width: 440px;
+  transform: rotate(2deg);
+  background: #fff;
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.08), 0 24px 50px rgb(22 24 29 / 0.2);
+}
+.sheet.back { right: 150px; top: 96px; transform: rotate(-3deg); }
+.sheet img { display: block; width: 100%; }
+</style>
+</head>
+<body>
+<div class="frame"></div>
+<div class="copy">
+  <div class="mark"><img src="../../site/favicon.svg" alt="">invoice-md</div>
+  <div class="label">Agent skill · open source · MIT</div>
+  <h1>Rough notes in. A <em>clean invoice</em> out.</h1>
+  <div class="notes">
+    <div>invoice Harbour &amp; Finch: 12h design at 80/h, font licence 300, packaging 145 less 10%, 23% VAT</div>
+    <div class="out">→ INV-2026-0042 · €1,710.32, exact to the cent</div>
+  </div>
+</div>
+<div class="sheet back"><img src="../../site/shots/copywriter-quote-gbp.png" alt=""></div>
+<div class="sheet"><img src="../../site/shots/studio-invoice-eur.png" alt=""></div>
+</body>
+</html>

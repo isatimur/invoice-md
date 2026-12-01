@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · invoice-md</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4f1e8">
+<!-- GitHub Pages serves this file from any path, so every link is absolute. -->
+<link rel="icon" href="/invoice-md/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/invoice-md/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/invoice-md/apple-touch-icon.png">
+<style>
+:root {
+  --paper: #f4f1e8;
+  --ink: #16181d;
+  --ink-2: #4a4d55;
+  --rule: #d6cfbd;
+  --carbon: #2c44c4;
+  --carbon-soft: #dfe3f7;
+  --serif: "Iowan Old Style", "Charter", "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --sans: "Inter", "Helvetica Neue", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+  background: var(--paper); color: var(--ink);
+  font: 17px/1.55 var(--sans);
+  background-image: linear-gradient(to bottom, transparent 31px, rgb(44 68 196 / 0.06) 32px);
+  background-size: 100% 32px;
+}
+a { color: inherit; text-underline-offset: 3px; }
+a:hover { color: var(--carbon); }
+a:focus-visible { outline: 2px solid var(--carbon); outline-offset: 3px; }
+.top { border-bottom: 1px solid var(--ink); }
+.wrap { width: min(760px, 100% - 40px); margin-inline: auto; }
+.top .wrap { display: flex; align-items: center; height: 56px; }
+.mark { display: flex; align-items: center; gap: 10px; font: 600 16px/1 var(--mono); text-decoration: none; }
+.mark img { width: 22px; height: 22px; }
+main { flex: 1; display: grid; place-items: center; padding: 56px 0; }
+.slip {
+  padding: 28px 30px 30px;
+  background: #fffdf6; border: 1px solid var(--ink); box-shadow: 6px 6px 0 var(--carbon-soft);
+}
+.label { font: 500 12px/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+h1 { margin: 14px 0 10px; font: 400 clamp(32px, 6vw, 48px)/1.08 var(--serif); letter-spacing: -0.02em; }
+h1 em { color: var(--carbon); }
+p { margin: 0; color: var(--ink-2); max-width: 52ch; }
+.lines { margin: 22px 0 0; padding: 0; list-style: none; font: 15px/1.5 var(--mono); border-top: 2px solid var(--ink); }
+.lines li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.lines li span:last-child { font-variant-numeric: tabular-nums; }
+.total { font-weight: 600; }
+.btn {
+  display: inline-block; margin-top: 24px; padding: 12px 18px;
+  background: var(--ink); color: var(--paper); border: 1px solid var(--ink);
+  font: 500 14px/1 var(--mono); text-decoration: none;
+}
+.btn:hover { background: var(--carbon); border-color: var(--carbon); color: #fff; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap"><a class="mark" href="/invoice-md/"><img src="/invoice-md/favicon.svg" alt="">invoice-md</a></div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="slip">
+      <span class="label">Error 404 · not found</span>
+      <h1>This page is <em>not on the invoice.</em></h1>
+      <p>The link may be old, or the address may have a typo.</p>
+      <ul class="lines">
+        <li><span>Pages found</span><span>0</span></li>
+        <li class="total"><span>Amount due</span><span>0.00</span></li>
+      </ul>
+      <a class="btn" href="/invoice-md/">Back to invoice-md</a>
+    </div>
+  </div>
+</main>
+</body>
+</html>

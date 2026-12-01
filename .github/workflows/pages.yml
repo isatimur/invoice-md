@@ -29,3 +29,31 @@ jobs:
           path: site
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  smoke:
+    name: smoke test the live site
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions: {}
+    env:
+      URL: https://isatimur.github.io/invoice-md/
+    steps:
+      - name: Page answers 200 and names the project
+        run: |
+          # The CDN can lag a few seconds behind the deploy, so retry.
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -sS -o /tmp/page.html -w '%{http_code}' "$URL" || echo 000)
+            if [ "$code" = 200 ] && grep -q 'invoice-md' /tmp/page.html; then
+              echo "ok: $URL answered 200 and names invoice-md"
+              exit 0
+            fi
+            echo "attempt $i: HTTP $code"
+            sleep 15
+          done
+          echo "::error::$URL did not answer 200 with the project name"
+          exit 1
+      - name: Social image and 404 page are live
+        run: |
+          curl -sSf -o /dev/null "${URL}og.png"
+          curl -sSf -o /dev/null "${URL}favicon.svg"
+          test "$(curl -s -o /dev/null -w '%{http_code}' "${URL}no-such-page")" = 404

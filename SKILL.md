@@ -22,16 +22,19 @@ The user decides what their invoice must contain for their country. Say so once 
 
 ## The CLI
 
-All commands run with Node 20 or newer and need no install. `<skill-dir>` is the folder that holds this file.
+All commands run with Node 20 or newer and need no install.
+The CLI is `scripts/invoice-md.mjs` in the folder that holds this file.
+Claude Code fills in `${CLAUDE_SKILL_DIR}` for you.
+If you still see the literal text `${CLAUDE_SKILL_DIR}`, replace it with the absolute path of the folder that holds this SKILL.md.
 
 ```bash
-node <skill-dir>/bin/invoice-md.mjs validate  invoice.json
-node <skill-dir>/bin/invoice-md.mjs totals    invoice.json
-node <skill-dir>/bin/invoice-md.mjs preview   invoice.json --themes swiss,ledger,studio --open
-node <skill-dir>/bin/invoice-md.mjs render    invoice.json --theme swiss --paper a4 --out invoice.html --open
-node <skill-dir>/bin/invoice-md.mjs next-number INV-2026-0042
-node <skill-dir>/bin/invoice-md.mjs csv       invoice.json --out items.csv
-node <skill-dir>/bin/invoice-md.mjs pdf       invoice.json --theme swiss   # only if Playwright is installed
+node "${CLAUDE_SKILL_DIR}/scripts/invoice-md.mjs" validate  invoice.json
+node "${CLAUDE_SKILL_DIR}/scripts/invoice-md.mjs" totals    invoice.json
+node "${CLAUDE_SKILL_DIR}/scripts/invoice-md.mjs" preview   invoice.json --themes swiss,ledger,studio --open
+node "${CLAUDE_SKILL_DIR}/scripts/invoice-md.mjs" render    invoice.json --theme swiss --paper a4 --out invoice.html --open
+node "${CLAUDE_SKILL_DIR}/scripts/invoice-md.mjs" next-number INV-2026-0042
+node "${CLAUDE_SKILL_DIR}/scripts/invoice-md.mjs" csv       invoice.json --out items.csv
+node "${CLAUDE_SKILL_DIR}/scripts/invoice-md.mjs" pdf       invoice.json --theme swiss   # only if Playwright is installed
 ```
 
 ## Workflow
@@ -66,7 +69,7 @@ Write the JSON first (step 4), then run `preview` with three themes that suit th
 - writers, consultants, trades: `ledger`, `swiss`, `soft`
 
 ```bash
-node <skill-dir>/bin/invoice-md.mjs preview invoice.json --themes studio,swiss,soft --open
+node "${CLAUDE_SKILL_DIR}/scripts/invoice-md.mjs" preview invoice.json --themes studio,swiss,soft --open
 ```
 
 Ask the user to pick one. If they said "no questions" or "just do it", take the first and say so.
@@ -94,8 +97,8 @@ Minimal shape:
 ### 5. Validate and check the totals
 
 ```bash
-node <skill-dir>/bin/invoice-md.mjs validate INV-2026-0043.json
-node <skill-dir>/bin/invoice-md.mjs totals INV-2026-0043.json
+node "${CLAUDE_SKILL_DIR}/scripts/invoice-md.mjs" validate INV-2026-0043.json
+node "${CLAUDE_SKILL_DIR}/scripts/invoice-md.mjs" totals INV-2026-0043.json
 ```
 
 Fix every `error` line and run again. Read `warning` lines and fix what makes sense.
@@ -104,7 +107,7 @@ Show the user the net, tax and total from `totals` in one line. If they differ f
 ### 6. Render and open
 
 ```bash
-node <skill-dir>/bin/invoice-md.mjs render INV-2026-0043.json --theme studio --paper a4 --open
+node "${CLAUDE_SKILL_DIR}/scripts/invoice-md.mjs" render INV-2026-0043.json --theme studio --paper a4 --open
 ```
 
 Use `--paper letter` for US and Canadian clients or when the user asks.

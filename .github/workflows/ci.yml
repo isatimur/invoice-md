@@ -10,8 +10,10 @@ permissions:
 
 jobs:
   test:
+    name: test (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         node: [20, 22, 24]
     steps:
@@ -22,9 +24,36 @@ jobs:
       - run: npm test
       - name: Validate and render every example
         run: |
+          mkdir -p /tmp/out
           for f in examples/*.json; do
-            node bin/invoice-md.mjs validate "$f"
+            node scripts/invoice-md.mjs validate "$f"
             for t in swiss ledger studio terminal soft; do
-              node bin/invoice-md.mjs render "$f" --theme "$t" --out "/tmp/out/$(basename "$f" .json)-$t.html"
+              node scripts/invoice-md.mjs render "$f" --theme "$t" --out "/tmp/out/$(basename "$f" .json)-$t.html"
             done
           done
+
+  repo:
+    name: manifests, site links, package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Plugin manifests, SKILL.md and site links
+        run: node scripts/check-repo.mjs
+      - name: The npm package holds only what users need
+        run: |
+          npm pack --dry-run --json > /tmp/pack.json
+          node -e '
+            const files = JSON.parse(require("fs").readFileSync("/tmp/pack.json", "utf8"))[0].files.map((f) => f.path);
+            const allowed = /^(scripts\/invoice-md\.mjs|lib\/|schema\/|themes\/|references\/|SKILL\.md|CHANGELOG\.md|LICENSE|README\.md|package\.json)/;
+            const extra = files.filter((f) => !allowed.test(f));
+            console.log(files.length + " files in the package");
+            if (extra.length) { console.error("unexpected files: " + extra.join(", ")); process.exit(1); }
+          '
+      - name: The packed CLI runs
+        run: |
+          npm pack --pack-destination /tmp
+          mkdir -p /tmp/try && tar -xzf /tmp/invoice-md-*.tgz -C /tmp/try
+          node /tmp/try/package/scripts/invoice-md.mjs validate examples/studio-invoice-eur.json

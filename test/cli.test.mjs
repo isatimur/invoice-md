@@ -9,7 +9,7 @@ import { nextNumber } from '../lib/next-number.mjs';
 import { toCSV, csvText } from '../lib/csv.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const bin = join(root, 'bin', 'invoice-md.mjs');
+const bin = join(root, 'scripts', 'invoice-md.mjs');
 const run = (...args) => spawnSync(process.execPath, [bin, ...args], { encoding: 'utf8', cwd: root });
 
 test('next-number increments and keeps padding', () => {
