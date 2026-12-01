@@ -1,0 +1,82 @@
+/* Soft: quiet and airy. Light title, warm tint, rounded totals panel. */
+:root {
+  --font-body: "Avenir Next", "Avenir", "Segoe UI", "Helvetica Neue", "Noto Sans", Arial, sans-serif;
+  --font-title: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --ink: #2b2a27;
+  --muted: #8a857c;
+  --rule: #ece6dc;
+  --accent: #5b7b6f;
+  --tint: #f6f1ea;
+  --paper: #fff;
+  --desk: #efebe4;
+  --fs: 9pt;
+  --stamp-paid: var(--accent);
+  --stamp-overdue: #b45a3c;
+}
+.t-soft { line-height: 1.5; }
+
+.t-soft .label,
+.t-soft .meta-row dt,
+.t-soft .items th,
+.t-soft .tax-summary th,
+.t-soft .tax-summary caption,
+.t-soft .pay-row dt {
+  font-size: 7.8pt;
+  font-weight: 500;
+  color: var(--muted);
+}
+.t-soft .label { display: block; margin-bottom: 2mm; }
+
+.t-soft .masthead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  margin-bottom: 9mm;
+}
+.t-soft .brand { grid-column: 1; font-weight: 500; font-size: 10pt; }
+.t-soft .titleblock { grid-column: 2; text-align: right; }
+.t-soft .doc-title { font-family: var(--font-title); font-size: 26pt; font-weight: 400; line-height: 1; letter-spacing: 0.005em; color: var(--ink); }
+.t-soft .doc-number { margin-top: 2mm; color: var(--muted); }
+.t-soft .due-hero { display: none; }
+.t-soft .stamp { top: 16mm; right: 0; border-radius: 999px; border-width: 1.5px; font-weight: 600; font-size: 10pt; padding: 0.3em 0.9em; transform: rotate(-4deg); }
+
+.t-soft .meta-list { display: flex; flex-wrap: wrap; gap: 3mm 11mm; margin-bottom: 7mm; }
+.t-soft .meta-row dd { margin-top: 0.5mm; }
+
+.t-soft .parties { display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; margin-bottom: 7mm; }
+.t-soft .party-name { font-weight: 600; font-size: 10pt; }
+.t-soft .party-tax-label, .t-soft .party-reach { color: var(--muted); }
+
+.t-soft .items th { padding: 0 0 2.5mm; border-bottom: 1px solid var(--rule); }
+.t-soft .items td { padding: 2.2mm 0; border-bottom: 1px solid var(--rule); }
+.t-soft .items tbody tr:last-child td { border-bottom: 0; }
+.t-soft .item-desc { font-weight: 500; }
+
+.t-soft .summary { margin-top: 5mm; }
+.t-soft .totals {
+  width: 82mm;
+  padding: 3mm 5mm;
+  border-radius: 10px;
+  background: var(--tint);
+}
+.t-soft .totals-row { padding: 0.5mm 0; }
+.t-soft .totals dt { color: var(--muted); }
+.t-soft .totals-row--grand {
+  margin-top: 2mm;
+  padding-top: 2.5mm;
+  border-top: 1px solid #e2d9cc;
+  font-size: 12.5pt;
+  font-weight: 600;
+}
+.t-soft .totals-row--grand dt { color: var(--ink); }
+.t-soft .totals-row--grand dd { color: var(--accent); }
+.t-soft .totals-row--balance { font-weight: 600; }
+.t-soft .tax-summary { margin-top: 4mm; }
+.t-soft .tax-summary caption { padding-bottom: 1.5mm; }
+.t-soft .tax-summary th { padding-bottom: 1mm; border-bottom: 1px solid var(--rule); }
+.t-soft .tax-summary td { padding-top: 1mm; padding-bottom: 1mm; }
+
+.t-soft .tax-note { margin-top: 5mm; color: var(--muted); max-width: 130mm; }
+.t-soft .closing { margin-top: 6mm; }
+.t-soft .payment { padding: 3mm 4.5mm; border: 1px solid var(--rule); border-radius: 10px; }
+.t-soft .foot { margin-top: 12mm; }

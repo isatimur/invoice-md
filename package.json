@@ -1,0 +1,46 @@
+{
+  "name": "invoice-md",
+  "version": "0.1.0",
+  "description": "Turn rough notes into a clean invoice, quote or credit note. Typed JSON, exact cent maths, five print themes, an agent skill.",
+  "type": "module",
+  "bin": {
+    "invoice-md": "bin/invoice-md.mjs"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "schema/",
+    "themes/",
+    "references/",
+    "SKILL.md",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "site": "node scripts/build-site.mjs",
+    "shots": "node scripts/shots.mjs",
+    "print-check": "node scripts/print-check.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "invoice",
+    "quote",
+    "estimate",
+    "credit-note",
+    "freelancer",
+    "claude-code",
+    "agent-skill",
+    "pdf",
+    "print"
+  ],
+  "author": "Timur Isachenko (https://github.com/isatimur)",
+  "homepage": "https://isatimur.github.io/invoice-md/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isatimur/invoice-md.git"
+  },
+  "license": "MIT"
+}

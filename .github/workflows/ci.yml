@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - name: Validate and render every example
+        run: |
+          for f in examples/*.json; do
+            node bin/invoice-md.mjs validate "$f"
+            for t in swiss ledger studio terminal soft; do
+              node bin/invoice-md.mjs render "$f" --theme "$t" --out "/tmp/out/$(basename "$f" .json)-$t.html"
+            done
+          done

@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+*.log
+# Output from render, preview, pdf and csv next to your own JSON files
+*-preview/
+*.pdf
+/examples/*.html
+/examples/*.csv
+/test/fixtures/*.html

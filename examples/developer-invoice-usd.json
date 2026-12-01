@@ -1,0 +1,57 @@
+{
+  "$schema": "../schema/invoice.schema.json",
+  "type": "invoice",
+  "number": "TW-0117",
+  "issueDate": "2026-10-15",
+  "dueDate": "2026-11-14",
+  "paymentTerms": "Net 30. 50% deposit received.",
+  "reference": "PO 4471",
+  "currency": "USD",
+  "locale": "en-US",
+  "status": "overdue",
+  "seller": {
+    "name": "Tobias Wren Software",
+    "address": ["1800 Quillan Ave, Suite 4", "Portland, OR 97200", "USA"],
+    "taxId": "00-0000000",
+    "taxIdLabel": "EIN",
+    "email": "tobias@wren.example"
+  },
+  "buyer": {
+    "name": "Bramblecrest Outdoor Co.",
+    "contact": "Accounts payable",
+    "address": ["55 Larchmere Road", "Boise, ID 83700", "USA"],
+    "email": "ap@bramblecrest.example"
+  },
+  "items": [
+    {
+      "description": "Inventory API integration",
+      "detail": "Webhook sync between the store and the warehouse system.",
+      "quantity": "26.5",
+      "unit": "h",
+      "unitPrice": "140.00"
+    },
+    {
+      "description": "Code review and handover",
+      "quantity": "4",
+      "unit": "h",
+      "unitPrice": "140.00"
+    },
+    {
+      "description": "Staging server",
+      "detail": "October 2026, passed through at cost.",
+      "quantity": "1",
+      "unit": "mo",
+      "unitPrice": "48.99"
+    }
+  ],
+  "amountPaid": "1500.00",
+  "payment": {
+    "bankName": "Example Credit Union",
+    "accountName": "Tobias Wren Software",
+    "accountNumber": "000000000000",
+    "routingNumber": "000000000",
+    "link": "https://pay.example.com/tw-0117"
+  },
+  "notes": "This invoice is past due. Please pay the balance or reply if anything is unclear.",
+  "totals": { "total": "4318.99" }
+}

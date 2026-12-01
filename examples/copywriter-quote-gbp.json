@@ -1,0 +1,51 @@
+{
+  "$schema": "../schema/invoice.schema.json",
+  "type": "quote",
+  "number": "Q-2026-014",
+  "issueDate": "2026-11-20",
+  "validUntil": "2026-12-20",
+  "paymentTerms": "50% on acceptance, 50% on delivery",
+  "currency": "GBP",
+  "locale": "en-GB",
+  "seller": {
+    "name": "Hattie Lark Words",
+    "address": ["Flat 2, 9 Tanner's Row", "York YO1 0XX", "United Kingdom"],
+    "taxId": "GB 000 0000 00",
+    "taxIdLabel": "VAT reg.",
+    "email": "hattie@larkwords.example",
+    "phone": "+44 0000 000000"
+  },
+  "buyer": {
+    "name": "Northgate Cycle Works Ltd",
+    "contact": "Sam Achebe, Marketing",
+    "address": ["Unit 7, Millbeck Yard", "Leeds LS0 0XX", "United Kingdom"]
+  },
+  "items": [
+    {
+      "description": "Website copy",
+      "detail": "Home, About, three category pages, Repairs, Contact, FAQ.",
+      "quantity": "8",
+      "unit": "page",
+      "unitPrice": "275.00",
+      "taxRate": "20"
+    },
+    {
+      "description": "Product descriptions",
+      "detail": "Up to 120 words each, SEO title and meta description included.",
+      "quantity": "40",
+      "unit": "pc",
+      "unitPrice": "18.50",
+      "taxRate": "20"
+    },
+    {
+      "description": "Tone-of-voice guide",
+      "detail": "Twelve pages with do and don't examples.",
+      "quantity": "1",
+      "unitPrice": "650.00",
+      "taxRate": "20",
+      "discount": "100.00"
+    }
+  ],
+  "notes": "Two rounds of edits are included. Extra rounds are £65 per hour. To accept, reply to this email or sign and return a copy.",
+  "totals": { "subtotal": "3590.00", "net": "3490.00", "tax": "698.00", "total": "4188.00" }
+}

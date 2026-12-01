@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "invoice-md",
+  "displayName": "invoice-md",
+  "version": "0.1.0",
+  "description": "Notes to a clean invoice, quote or credit note. Typed JSON, exact cent maths, five print themes, print-ready HTML for A4 and US Letter. Formats documents; does not give tax or legal advice.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/invoice-md/",
+  "repository": "https://github.com/isatimur/invoice-md",
+  "license": "MIT",
+  "keywords": ["invoice", "quote", "estimate", "credit-note", "freelancer", "billing", "pdf", "claude-code", "claude-skill", "ai-agent"],
+  "skills": ["./"]
+}

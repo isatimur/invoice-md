@@ -1,0 +1,111 @@
+/* Swiss: grotesk on a 12-column grid, one red rule, the amount due set large. */
+:root {
+  --font-body: "Helvetica Neue", Helvetica, "Nimbus Sans", "Liberation Sans", Arial, sans-serif;
+  --ink: #0d0d0d;
+  --muted: #6b6b6b;
+  --rule: #d6d6d6;
+  --accent: #e3120b;
+  --paper: #fff;
+  --desk: #e4e4e1;
+  --fs: 9pt;
+  --col-gap: 6mm;
+  --stamp-overdue: var(--accent);
+}
+.t-swiss .masthead::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 3px;
+  background: var(--accent);
+}
+
+.t-swiss .label,
+.t-swiss .meta-row dt,
+.t-swiss .items th,
+.t-swiss .tax-summary th,
+.t-swiss .pay-row dt {
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.t-swiss .label { display: block; margin-bottom: 1.8mm; }
+
+.t-swiss .masthead {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 4mm;
+  padding-top: 5mm;
+  margin-bottom: 6mm;
+}
+.t-swiss .brand { grid-column: 1 / 7; grid-row: 1; font-weight: 700; font-size: 10pt; }
+.t-swiss .titleblock { grid-column: 1 / 8; grid-row: 2; margin-top: 8mm; }
+.t-swiss .doc-title {
+  font-size: 40pt;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.9;
+}
+.t-swiss .doc-number { margin-top: 2mm; font-size: 11pt; font-weight: 500; color: var(--accent); }
+.t-swiss .due-hero {
+  grid-column: 8 / 13;
+  grid-row: 2;
+  align-self: end;
+  display: grid;
+  justify-items: end;
+  text-align: right;
+}
+.t-swiss .due-hero-label { font-size: 7pt; font-weight: 700; }
+.t-swiss .due-hero-amount { font-size: 24pt; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; margin-top: 1mm; }
+.t-swiss .due-hero-date { font-size: 8pt; color: var(--muted); margin-top: 0.5mm; }
+.t-swiss .stamp { top: 6mm; right: 0; }
+
+.t-swiss .meta-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm 9mm;
+  padding: 2.5mm 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 6mm;
+}
+.t-swiss .meta-row dd { margin-top: 0.4mm; }
+
+.t-swiss .parties {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 4mm;
+  margin-bottom: 7mm;
+}
+.t-swiss .party--seller { grid-column: 1 / 6; }
+.t-swiss .party--buyer { grid-column: 7 / 13; }
+.t-swiss .party-name { font-weight: 700; font-size: 10pt; }
+
+.t-swiss .items th { padding: 0 0 1.8mm; border-bottom: 1.5px solid var(--ink); vertical-align: bottom; }
+.t-swiss .items td { padding: 1.9mm 0; border-bottom: 1px solid var(--rule); }
+.t-swiss .item-desc { font-weight: 500; }
+.t-swiss .c-amt { font-weight: 500; }
+
+.t-swiss .summary { margin-top: 4mm; }
+.t-swiss .totals { width: 76mm; }
+.t-swiss .totals-row { padding: 0.9mm 0; }
+.t-swiss .totals-row--grand {
+  margin-top: 1.2mm;
+  padding-top: 2mm;
+  border-top: 1.5px solid var(--ink);
+  font-weight: 700;
+  font-size: 12pt;
+}
+.t-swiss .totals-row--balance { font-weight: 700; color: var(--accent); }
+.t-swiss .tax-summary caption { padding-bottom: 1.2mm; }
+.t-swiss .tax-summary th { padding-bottom: 1mm; border-bottom: 1px solid var(--ink); }
+.t-swiss .tax-summary td { padding-top: 1mm; padding-bottom: 1mm; border-bottom: 1px solid var(--rule); }
+
+.t-swiss .tax-note {
+  margin-top: 5mm;
+  padding-left: 3mm;
+  border-left: 3px solid var(--accent);
+  max-width: 120mm;
+}
+.t-swiss .closing { margin-top: 6mm; padding-top: 3mm; border-top: 1px solid var(--ink); }
+.t-swiss .foot { margin-top: 10mm; }

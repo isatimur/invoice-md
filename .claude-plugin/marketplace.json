@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "invoice-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Turn rough notes into a clean invoice, quote or credit note. Install with /plugin marketplace add isatimur/invoice-md, then /plugin install invoice-md@invoice-md.",
+  "plugins": [
+    {
+      "name": "invoice-md",
+      "source": "./",
+      "description": "invoice-md skill and zero-dependency CLI: validate, totals, render, preview, csv, next-number. Five print themes. Sister project of presentation-md.",
+      "homepage": "https://isatimur.github.io/invoice-md/",
+      "license": "MIT",
+      "keywords": ["invoice", "quote", "estimate", "credit-note", "freelancer", "billing", "pdf"]
+    }
+  ]
+}

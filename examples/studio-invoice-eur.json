@@ -1,0 +1,63 @@
+{
+  "$schema": "../schema/invoice.schema.json",
+  "type": "invoice",
+  "number": "INV-2026-0042",
+  "issueDate": "2026-11-30",
+  "dueDate": "2026-12-30",
+  "paymentTerms": "Net 30",
+  "reference": "Harbour & Finch rebrand, phase 1",
+  "currency": "EUR",
+  "locale": "en-IE",
+  "status": "paid",
+  "seller": {
+    "name": "Marta Vela Studio",
+    "address": ["Rua das Gaivotas 14, 2º", "1200-000 Lisbon", "Portugal"],
+    "taxId": "XX000000000",
+    "taxIdLabel": "VAT",
+    "email": "hello@martavela.example",
+    "website": "martavela.example",
+    "logo": "assets/marta-vela-logo.svg"
+  },
+  "buyer": {
+    "name": "Harbour & Finch Coffee Roasters",
+    "contact": "Attn: Joana Reis",
+    "address": ["Travessa do Cais 3", "4050-000 Porto", "Portugal"],
+    "taxId": "XX111111111",
+    "taxIdLabel": "VAT"
+  },
+  "items": [
+    {
+      "description": "Brand identity design",
+      "detail": "Logo system, colour palette and type pairing. Two rounds of revisions.",
+      "quantity": "12",
+      "unit": "h",
+      "unitPrice": "80.00",
+      "taxRate": "23"
+    },
+    {
+      "description": "Typeface licence, desktop",
+      "detail": "Five seats, perpetual.",
+      "quantity": "1",
+      "unitPrice": "300.00",
+      "taxRate": "23"
+    },
+    {
+      "description": "Print-ready packaging files",
+      "detail": "250 g and 1 kg bags, dielines supplied by the printer.",
+      "quantity": "1",
+      "unitPrice": "145.00",
+      "taxRate": "23",
+      "discount": "10%"
+    }
+  ],
+  "payment": {
+    "bankName": "Example Bank",
+    "accountName": "Marta Vela",
+    "iban": "XX00 0000 0000 0000 0000 0000 0",
+    "bic": "XXXXXXXX",
+    "reference": "INV-2026-0042",
+    "link": "https://pay.example.com/inv-2026-0042"
+  },
+  "notes": "Thank you for a lovely project. Files are in the shared folder.",
+  "totals": { "net": "1390.50", "tax": "319.82", "total": "1710.32" }
+}

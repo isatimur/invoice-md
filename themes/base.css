@@ -1,0 +1,139 @@
+/* invoice-md base: page mechanics shared by every theme.
+   Themes set fonts, colour and layout through the variables and classes below. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body {
+  margin: 0;
+  background: var(--desk, #e8e6e1);
+  color: var(--ink, #111);
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: var(--fs, 9.5pt);
+  line-height: 1.4;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, p, dl, dd, figure { margin: 0; }
+h1, h2 { font-weight: inherit; font-size: inherit; }
+a { color: inherit; }
+img { max-width: 100%; }
+
+/* One sheet of paper on screen; the page box in print. */
+.sheet {
+  position: relative;
+  width: var(--paper-w);
+  min-height: var(--paper-h);
+  margin: 28px auto;
+  padding: 12mm 15mm 16mm;
+  background: var(--paper, #fff);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 14px 40px rgb(0 0 0 / 0.08);
+}
+
+.num, .totals dd, .tax-summary td.num, .due-hero-amount {
+  text-align: right;
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+
+/* Masthead */
+.masthead { position: relative; break-inside: avoid; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo { display: block; max-height: 44px; max-width: 170px; object-fit: contain; }
+
+/* Stamp */
+.stamp {
+  position: absolute;
+  z-index: 2;
+  display: inline-block;
+  padding: 0.2em 0.6em 0.15em;
+  border: 2.5px solid currentColor;
+  border-radius: 4px;
+  font-family: var(--font-stamp, var(--font-body));
+  font-size: 15pt;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transform: rotate(-9deg);
+  opacity: 0.82;
+  pointer-events: none;
+}
+.stamp--paid { color: var(--stamp-paid, #1d7a4c); }
+.stamp--overdue { color: var(--stamp-overdue, #b42318); }
+.stamp--draft { color: var(--stamp-draft, #8a8a8a); }
+
+/* Meta */
+.meta-row dt, .meta-row dd { display: block; }
+
+/* Parties */
+.party p + p { margin-top: 0.3em; }
+.party .line { display: block; }
+.party-name { font-weight: 600; }
+.party-reach { color: var(--muted, #666); }
+/* Email, phone and website share one line to save height. */
+.party-reach .line { display: inline; }
+.party-reach .line + .line::before { content: " · "; }
+
+/* Items: the header repeats on every printed page, rows never split. */
+.items { width: 100%; border-collapse: collapse; }
+.items thead { display: table-header-group; }
+.items tr { break-inside: avoid; page-break-inside: avoid; }
+.items th { text-align: left; font-weight: inherit; }
+.items th.num { text-align: right; }
+.items td { vertical-align: top; }
+/* Higher specificity than theme cell rules, so the column gap always survives. */
+.sheet .items :is(th, td):is(.c-qty, .c-price, .c-disc, .c-tax, .c-amt) { width: 1%; padding-left: var(--col-gap, 5mm); }
+.item-desc { display: block; }
+.item-detail { display: block; margin-top: 0.15em; color: var(--muted, #666); font-size: 0.9em; line-height: 1.4; }
+.unit { margin-left: 0.3em; color: var(--muted, #666); }
+
+/* Summary */
+.summary {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 8mm;
+  break-inside: avoid;
+}
+.totals { min-width: 62mm; }
+.totals-row { display: flex; justify-content: space-between; gap: 2em; }
+.totals dt { white-space: nowrap; }
+.tax-summary { border-collapse: collapse; min-width: 60mm; }
+.sheet .tax-summary caption { display: table-caption; caption-side: top; text-align: left; }
+.tax-summary th { text-align: left; font-weight: inherit; }
+.tax-summary th.num { text-align: right; }
+.tax-summary td, .tax-summary th { padding-left: 1.2em; }
+.tax-summary td:first-child, .tax-summary th:first-child { padding-left: 0; }
+
+.tax-note { break-inside: avoid; }
+
+/* Closing: payment and notes */
+.closing { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 9mm; break-inside: avoid; }
+.closing > :only-child { grid-column: 1 / -1; max-width: 120mm; }
+.payment, .notes { break-inside: avoid; }
+.pay-list { display: grid; grid-template-columns: max-content 1fr; column-gap: 1.2em; row-gap: 0.15em; }
+.pay-row { display: contents; }
+.pay-row dt { color: var(--muted, #666); }
+.pay-value { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.pay-instructions { margin-bottom: 0.6em; }
+
+.foot { display: flex; justify-content: space-between; gap: 1em; color: var(--muted, #777); font-size: 7.5pt; }
+
+/* Narrow screens: let the sheet flow. Print is unaffected. */
+@media screen and (max-width: 860px) {
+  .sheet { width: auto; min-height: 0; margin: 0; padding: 22px 16px 28px; box-shadow: none; }
+  .closing { grid-template-columns: 1fr; }
+  .summary { flex-direction: column; align-items: stretch; }
+  .totals, .tax-summary { min-width: 0; width: 100%; }
+  .items .c-price, .items .c-disc, .items .c-tax { display: none; }
+}
+
+@media print {
+  body { background: none; }
+  .sheet { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+  .foot { display: none; }
+  a { text-decoration: none; }
+}

@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>invoice-md · rough notes to a clean invoice</title>
+<meta name="description" content="invoice-md is an agent skill that turns rough notes into a clean invoice, quote or credit note you print to PDF. Exact cent maths, five print themes, open source.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="invoice-md">
+<meta property="og:description" content="Rough notes in. A clean invoice, quote or credit note out.">
+<meta property="og:image" content="shots/studio-invoice-eur.png">
+<style>
+:root {
+  --paper: #f4f1e8;
+  --paper-2: #ebe6d8;
+  --ink: #16181d;
+  --ink-2: #4a4d55;
+  --rule: #d6cfbd;
+  --carbon: #2c44c4;
+  --carbon-soft: #dfe3f7;
+  --serif: "Iowan Old Style", "Charter", "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --sans: "Inter", "Helvetica Neue", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --wrap: 1180px;
+  --gut: 28px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.55 var(--sans);
+  /* Faint ledger lines, like a bookkeeper's pad. */
+  background-image: linear-gradient(to bottom, transparent 31px, rgb(44 68 196 / 0.06) 32px);
+  background-size: 100% 32px;
+}
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--carbon); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--carbon); outline-offset: 3px; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { width: min(var(--wrap), 100% - 2 * var(--gut)); margin-inline: auto; }
+.label {
+  font: 500 12px/1.2 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; background: var(--ink); color: var(--paper); padding: 8px 12px; z-index: 10; }
+
+/* Header */
+.top {
+  position: sticky; top: 0; z-index: 5;
+  background: rgb(244 241 232 / 0.94);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--ink);
+}
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 56px; }
+.mark { display: flex; align-items: center; gap: 10px; font: 600 16px/1 var(--mono); text-decoration: none; letter-spacing: -0.01em; }
+.mark img { width: 22px; height: 22px; }
+.nav { display: flex; gap: 22px; font: 14px/1 var(--mono); }
+.nav a { text-decoration: none; }
+.nav a:hover { text-decoration: underline; }
+
+/* Hero */
+.hero { padding: 72px 0 64px; border-bottom: 1px solid var(--ink); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
+.hero h1 {
+  margin: 18px 0 0;
+  font: 400 clamp(38px, 4.6vw, 60px)/1.04 var(--serif);
+  letter-spacing: -0.02em;
+}
+.hero h1 em { font-style: italic; color: var(--carbon); }
+.notes {
+  margin: 34px 0 0;
+  padding: 18px 20px 16px;
+  background: #fffdf6;
+  border: 1px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--carbon-soft);
+  font: 15px/1.55 var(--mono);
+}
+.notes .label { display: block; margin-bottom: 8px; }
+.notes p { margin: 0; }
+.notes .arrow { display: block; margin-top: 12px; color: var(--carbon); }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 18px;
+  border: 1px solid var(--ink);
+  font: 500 14px/1 var(--mono);
+  text-decoration: none;
+  background: var(--ink); color: var(--paper);
+}
+.btn:hover { background: var(--carbon); border-color: var(--carbon); color: #fff; }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: var(--paper); }
+
+.stack { position: relative; height: 640px; }
+.stack figure { position: absolute; margin: 0; width: 66%; box-shadow: 0 1px 1px rgb(0 0 0 / 0.08), 0 18px 40px rgb(22 24 29 / 0.16); background: #fff; }
+.stack figure:nth-child(1) { left: 0; top: 52px; transform: rotate(-2.2deg); }
+.stack figure:nth-child(2) { left: 17%; top: 26px; transform: rotate(1.2deg); }
+.stack figure:nth-child(3) { right: 0; top: 0; }
+.stack figcaption {
+  position: absolute; left: 0; bottom: -26px;
+  font: 12px/1 var(--mono); color: var(--ink-2);
+}
+.stack figure:nth-child(1) figcaption, .stack figure:nth-child(2) figcaption { display: none; }
+
+/* Section frame */
+section.block { padding: 84px 0; border-bottom: 1px solid var(--ink); }
+.head { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 24px; margin-bottom: 44px; }
+.head .num { font: 500 13px/1.9 var(--mono); color: var(--carbon); }
+.head h2 { margin: 0; font: 400 clamp(30px, 3.2vw, 42px)/1.1 var(--serif); letter-spacing: -0.015em; }
+.head p { margin: 10px 0 0; max-width: 60ch; color: var(--ink-2); }
+
+/* How it works */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+.step { padding: 26px 26px 30px 0; border-right: 1px solid var(--rule); }
+.step + .step { padding-left: 26px; }
+.step:last-child { border-right: 0; }
+.step .label { color: var(--carbon); }
+.step h3 { margin: 12px 0 8px; font: 600 21px/1.25 var(--sans); letter-spacing: -0.01em; }
+.step p { margin: 0 0 18px; color: var(--ink-2); }
+.step pre {
+  margin: 0; padding: 14px 16px;
+  background: #fffdf6; border: 1px solid var(--rule);
+  font: 13px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.step pre b { color: var(--carbon); font-weight: 600; }
+
+/* Install */
+.install { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.card { min-width: 0; border: 1px solid var(--ink); background: #fffdf6; }
+.card header { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 16px; border-bottom: 1px solid var(--ink); }
+.card h3 { margin: 0; font: 600 16px/1.3 var(--sans); }
+.card .body { padding: 16px; }
+.card p { margin: 12px 0 0; font-size: 15px; color: var(--ink-2); }
+.code { position: relative; }
+.code pre {
+  margin: 0; padding: 14px 84px 14px 14px;
+  background: var(--ink); color: #e9e6dc;
+  font: 14px/1.7 var(--mono); overflow-x: auto;
+}
+.code pre .p { color: #8f96b8; user-select: none; }
+.copy {
+  position: absolute; top: 9px; right: 9px;
+  padding: 6px 10px; border: 1px solid #555a66; background: transparent; color: #e9e6dc;
+  font: 12px/1 var(--mono); cursor: pointer;
+}
+.copy:hover { border-color: #fff; }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 40px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.facts div { padding: 16px 16px 18px 0; }
+.facts div + div { padding-left: 16px; border-left: 1px solid var(--rule); }
+.facts b { display: block; font: 600 16px/1.3 var(--sans); }
+.facts span { font-size: 14px; color: var(--ink-2); }
+
+/* Themes */
+.themes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+.theme a { display: block; text-decoration: none; }
+.theme img { border: 1px solid var(--rule); background: #fff; box-shadow: 0 10px 24px rgb(22 24 29 / 0.1); transition: transform 0.2s ease; }
+.theme a:hover img { transform: translateY(-4px); }
+.theme h3 { margin: 16px 0 4px; font: 600 15px/1.3 var(--mono); }
+.theme p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.45; }
+@media (prefers-reduced-motion: reduce) { .theme img { transition: none; } }
+
+/* Examples ledger */
+.ledger { width: 100%; border-collapse: collapse; font-size: 16px; }
+.ledger th { text-align: left; padding: 0 12px 10px 0; border-bottom: 2px solid var(--ink); }
+.ledger td { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.ledger td.amt, .ledger th.amt { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ledger td.go { text-align: right; white-space: nowrap; }
+.ledger .who { font-weight: 600; }
+.ledger .what { display: block; font-size: 14px; color: var(--ink-2); }
+.ledger .tag { font: 12px/1 var(--mono); padding: 4px 6px; border: 1px solid var(--rule); background: #fffdf6; white-space: nowrap; }
+.ledger td.go a { font: 500 14px/1 var(--mono); }
+
+/* Disclaimer */
+.disclaimer { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 24px; }
+.disclaimer p { margin: 0; max-width: 70ch; font: 400 22px/1.45 var(--serif); }
+.disclaimer p + p { margin-top: 14px; font: 16px/1.55 var(--sans); color: var(--ink-2); }
+
+/* Footer */
+footer { padding: 40px 0 56px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; font: 14px/1.6 var(--mono); }
+footer nav { display: flex; flex-wrap: wrap; gap: 22px; }
+
+@media (max-width: 1080px) {
+  .themes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  :root { --gut: 20px; }
+  .nav { display: none; }
+  .hero { padding: 44px 0 48px; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 36px; }
+  .stack { height: auto; aspect-ratio: 1 / 1.05; }
+  .head, .disclaimer { grid-template-columns: 1fr; gap: 6px; }
+  section.block { padding: 60px 0; }
+  .steps, .install { grid-template-columns: 1fr; }
+  .step, .step + .step { padding: 22px 0; border-right: 0; border-bottom: 1px solid var(--rule); }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .facts div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .facts div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .themes { grid-template-columns: 1fr 1fr; }
+  .ledger thead { display: none; }
+  .ledger tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .ledger td { padding: 0; border: 0; }
+  .ledger td.doc { grid-column: 1 / -1; }
+  .ledger td.amt { order: 2; text-align: left; }
+  .ledger td.theme-cell { order: 3; text-align: right; }
+  .ledger td.go { order: 4; grid-column: 1 / -1; text-align: left; margin-top: 6px; }
+  .code pre { padding-right: 14px; }
+  .copy { position: static; margin-top: 10px; color: var(--ink); border-color: var(--ink); }
+  .disclaimer p { font-size: 19px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top"><img src="assets/favicon.svg" alt="">invoice-md</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#install">Install</a>
+      <a href="#themes">Themes</a>
+      <a href="#examples">Examples</a>
+      <a href="https://github.com/isatimur/invoice-md">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="label">Agent skill · open source · MIT</span>
+      <h1>Tell your coding agent what you billed. Get a <em>clean invoice</em> you can print to PDF.</h1>
+      <div class="notes" aria-label="Example notes">
+        <span class="label">Your notes</span>
+        <p>invoice Harbour &amp; Finch for 12h design at 80/h, plus 300 for the font licence, 23% VAT, net 30</p>
+        <span class="arrow">→ INV-2026-0042 · €1,710.32, exact to the cent</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn" href="#install">Install the skill</a>
+        <a class="btn ghost" href="#examples">See examples</a>
+      </div>
+    </div>
+    <div class="stack" aria-label="Three invoices made with invoice-md">
+      <figure><img src="shots/copywriter-quote-gbp.png" width="1191" height="1685" alt="A quote in the Ledger theme, in pounds sterling" loading="eager"></figure>
+      <figure><img src="shots/photographer-two-rates-eur.png" width="1191" height="1685" alt="A German invoice in the Swiss theme with two VAT rates" loading="eager"></figure>
+      <figure><img src="shots/studio-invoice-eur.png" width="1191" height="1685" alt="A designer's invoice in the Studio theme, marked paid" loading="eager"><figcaption>Real output. Rendered from the JSON in examples/.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="how">
+  <div class="wrap">
+    <div class="head">
+      <span class="num">01 / How it works</span>
+      <div>
+        <h2>Three steps, no form to fill in.</h2>
+        <p>The skill asks only for what it cannot know. It never makes up a tax ID, a bank account or a tax rate.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="label">Step 1 · Notes</span>
+        <h3>Write what you did, the way you would say it.</h3>
+        <p>Hours, prices, the client, the tax rate. Missing the client's address? The agent asks once.</p>
+        <pre>quote Northgate Cycle Works:
+8 pages web copy at 275,
+40 product blurbs at 18.50,
+voice guide 650 less 100.
+UK VAT 20%. Valid 30 days.</pre>
+      </div>
+      <div class="step">
+        <span class="label">Step 2 · Agent</span>
+        <h3>It writes typed JSON and checks the maths.</h3>
+        <p>Every amount is counted in whole cents. Rounding is half-up, per line, and written down.</p>
+        <pre><b>$</b> invoice-md validate Q-2026-014.json
+ok quote Q-2026-014, 3 lines,
+   total 4188.00 GBP</pre>
+      </div>
+      <div class="step">
+        <span class="label">Step 3 · PDF</span>
+        <h3>You pick a theme, print, and save as PDF.</h3>
+        <p>A4 or US Letter. Long item lists break across pages with the table header repeated.</p>
+        <pre><b>$</b> invoice-md render Q-2026-014.json \
+    --theme ledger --paper a4 --open
+<b>→</b> Print → Save as PDF</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="install">
+  <div class="wrap">
+    <div class="head">
+      <span class="num">02 / Install</span>
+      <div>
+        <h2>Add it to your agent.</h2>
+        <p>Works in Claude Code, Cursor, Codex and any agent that reads skills. Needs Node 20 or newer. No other dependencies.</p>
+      </div>
+    </div>
+    <div class="install">
+      <article class="card">
+        <header><h3>Claude Code plugin</h3><span class="label">2 commands</span></header>
+        <div class="body">
+          <div class="code"><pre><span class="p">&gt; </span>/plugin marketplace add isatimur/invoice-md
+<span class="p">&gt; </span>/plugin install invoice-md@invoice-md</pre><button class="copy" type="button" data-copy="/plugin marketplace add isatimur/invoice-md&#10;/plugin install invoice-md@invoice-md">Copy</button></div>
+          <p>Then ask: “Invoice my client for last week's work.”</p>
+        </div>
+      </article>
+      <article class="card">
+        <header><h3>Any agent, with skills.sh</h3><span class="label">1 command</span></header>
+        <div class="body">
+          <div class="code"><pre><span class="p">$ </span>npx skills add isatimur/invoice-md</pre><button class="copy" type="button" data-copy="npx skills add isatimur/invoice-md">Copy</button></div>
+          <p>Or clone the repo and run <code>node bin/invoice-md.mjs --help</code>.</p>
+        </div>
+      </article>
+    </div>
+    <div class="facts">
+      <div><b>Exact maths</b><span>Integer cents, never floating point.</span></div>
+      <div><b>Invoice, quote, credit note</b><span>Plus paid, overdue and draft stamps.</span></div>
+      <div><b>Any currency and locale</b><span>EUR, USD, GBP, JPY and the rest.</span></div>
+      <div><b>CSV and numbering</b><span>Line items to CSV. INV-0042 → INV-0043.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="themes">
+  <div class="wrap">
+    <div class="head">
+      <span class="num">03 / Themes</span>
+      <div>
+        <h2>Five themes. One invoice, five ways.</h2>
+        <p>The same document in each theme. The agent shows you three that suit your work and you pick one.</p>
+      </div>
+    </div>
+    <div class="themes">
+      <div class="theme"><a href="examples/theme-swiss.html"><img src="shots/theme-swiss.png" width="1191" height="1685" alt="Swiss theme" loading="lazy"><h3>swiss</h3></a><p>Grotesk on a strict grid. One red rule. The safe default.</p></div>
+      <div class="theme"><a href="examples/theme-ledger.html"><img src="shots/theme-ledger.png" width="1191" height="1685" alt="Ledger theme" loading="lazy"><h3>ledger</h3></a><p>Serif, small caps, ruled lines, a double-underlined total.</p></div>
+      <div class="theme"><a href="examples/theme-studio.html"><img src="shots/theme-studio.png" width="1191" height="1685" alt="Studio theme" loading="lazy"><h3>studio</h3></a><p>Heavy display type and one loud colour. For creatives.</p></div>
+      <div class="theme"><a href="examples/theme-terminal.html"><img src="shots/theme-terminal.png" width="1191" height="1685" alt="Terminal theme" loading="lazy"><h3>terminal</h3></a><p>Monospace, key-value blocks, ISO currency codes.</p></div>
+      <div class="theme"><a href="examples/theme-soft.html"><img src="shots/theme-soft.png" width="1191" height="1685" alt="Soft theme" loading="lazy"><h3>soft</h3></a><p>Quiet and airy, with a rounded totals panel.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="examples">
+  <div class="wrap">
+    <div class="head">
+      <span class="num">04 / Examples</span>
+      <div>
+        <h2>Five made-up freelancers, five real outputs.</h2>
+        <p>Every name, address and bank detail below is invented. Open one, then press Print to see the page.</p>
+      </div>
+    </div>
+    <table class="ledger">
+      <thead><tr><th>Document</th><th>Theme</th><th class="amt">Total</th><th></th></tr></thead>
+      <tbody>
+        <tr><td class="doc"><span class="who">Marta Vela Studio</span><span class="what">Invoice, 23% VAT, a line discount, paid stamp, logo</span></td><td class="theme-cell"><span class="tag">studio</span></td><td class="amt">€1,710.32</td><td class="go"><a href="examples/studio-invoice-eur.html">Open →</a></td></tr>
+        <tr><td class="doc"><span class="who">Tobias Wren Software</span><span class="what">Invoice on US Letter, deposit paid, overdue stamp</span></td><td class="theme-cell"><span class="tag">terminal</span></td><td class="amt">$2,818.99 due</td><td class="go"><a href="examples/developer-invoice-usd.html">Open →</a></td></tr>
+        <tr><td class="doc"><span class="who">Hattie Lark Words</span><span class="what">Quote with a validity date, 20% VAT, a fixed discount</span></td><td class="theme-cell"><span class="tag">ledger</span></td><td class="amt">£4,188.00</td><td class="go"><a href="examples/copywriter-quote-gbp.html">Open →</a></td></tr>
+        <tr><td class="doc"><span class="who">Lena Brandt Fotografie</span><span class="what">German invoice, two VAT rates and a tax summary</span></td><td class="theme-cell"><span class="tag">swiss</span></td><td class="amt">3.545,49 €</td><td class="go"><a href="examples/photographer-two-rates-eur.html">Open →</a></td></tr>
+        <tr><td class="doc"><span class="who">Pilar Ortega Translation</span><span class="what">Credit note with a reverse-charge note</span></td><td class="theme-cell"><span class="tag">soft</span></td><td class="amt">€264.00</td><td class="go"><a href="examples/translator-credit-note-eur.html">Open →</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="block" id="disclaimer">
+  <div class="wrap disclaimer">
+    <span class="label">Please read</span>
+    <div>
+      <p>invoice-md formats documents. It does not give tax or legal advice.</p>
+      <p>You decide what your invoice must say. Tax rates, reverse-charge wording, tax IDs and invoice numbering rules differ by country. Check them with your accountant or tax office.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>invoice-md · MIT licence</span>
+    <nav aria-label="Links">
+      <a href="https://github.com/isatimur/invoice-md">github.com/isatimur/invoice-md</a>
+      <a href="https://github.com/isatimur/presentation-md">Sister project: presentation-md</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+for (const b of document.querySelectorAll('.copy')) {
+  b.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(b.dataset.copy);
+      b.textContent = 'Copied';
+    } catch {
+      b.textContent = 'Select and copy';
+    }
+    setTimeout(() => (b.textContent = 'Copy'), 1600);
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "$schema": "../schema/invoice.schema.json",
+  "type": "credit-note",
+  "number": "CN-2026-0007",
+  "issueDate": "2026-11-25",
+  "creditFor": "INV-2026-0031",
+  "reference": "Shipping manual, part 3 of 4",
+  "currency": "EUR",
+  "locale": "en-IE",
+  "seller": {
+    "name": "Pilar Ortega Translation",
+    "address": ["Calle del Olivo 5, 3ºB", "00000 Valverde", "Spain"],
+    "taxId": "XX00000000X",
+    "taxIdLabel": "VAT",
+    "email": "pilar@ortega-translation.example"
+  },
+  "buyer": {
+    "name": "Vandermeer Logistics B.V.",
+    "contact": "Attn: Finance",
+    "address": ["Kadeweg 112", "0000 XX Havenstad", "Netherlands"],
+    "taxId": "XX000000000B01",
+    "taxIdLabel": "VAT"
+  },
+  "items": [
+    {
+      "description": "Translation not delivered, ES to EN",
+      "detail": "Chapter 9 was cut from the manual before translation started.",
+      "quantity": "2400",
+      "unit": "words",
+      "unitPrice": "0.085",
+      "taxRate": "0"
+    },
+    {
+      "description": "Rush fee for chapter 9",
+      "quantity": "1",
+      "unitPrice": "60.00",
+      "taxRate": "0"
+    }
+  ],
+  "taxNote": "Reverse charge: the customer accounts for the VAT on this supply.",
+  "payment": {
+    "instructions": "The credit will be refunded to the account you paid from within 10 days.",
+    "reference": "CN-2026-0007"
+  },
+  "notes": "Sorry for the late change. Parts 1, 2 and 4 are unaffected.",
+  "totals": { "total": "264.00" }
+}

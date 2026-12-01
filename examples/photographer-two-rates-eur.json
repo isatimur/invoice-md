@@ -1,0 +1,94 @@
+{
+  "$schema": "../schema/invoice.schema.json",
+  "type": "invoice",
+  "number": "LB-2026-031",
+  "issueDate": "2026-11-28",
+  "dueDate": "2026-12-12",
+  "paymentTerms": "14 Tage netto",
+  "reference": "Buchprojekt „Stille Höfe“",
+  "currency": "EUR",
+  "locale": "de-DE",
+  "seller": {
+    "name": "Lena Brandt Fotografie",
+    "address": ["Lindenhofweg 8", "00000 Musterstadt", "Deutschland"],
+    "taxId": "XX000000000",
+    "taxIdLabel": "USt-IdNr.",
+    "email": "studio@lenabrandt.example",
+    "website": "lenabrandt.example"
+  },
+  "buyer": {
+    "name": "Kiefer & Moos Verlag GmbH",
+    "contact": "z. Hd. Frau Petra Ullmann",
+    "address": ["Am Mühlgraben 21", "00000 Beispielburg", "Deutschland"]
+  },
+  "items": [
+    {
+      "description": "Fotoproduktion vor Ort",
+      "detail": "Zwei Drehtage inkl. Assistenz und Licht.",
+      "quantity": "2",
+      "unit": "Tag",
+      "unitPrice": "950.00",
+      "taxRate": "19"
+    },
+    {
+      "description": "Bildbearbeitung",
+      "detail": "Farbkorrektur und Retusche, druckfertig.",
+      "quantity": "36",
+      "unit": "Bild",
+      "unitPrice": "12.50",
+      "taxRate": "19"
+    },
+    {
+      "description": "Nutzungsrechte Buchcover",
+      "detail": "Print und E-Book, 5 Jahre, nicht exklusiv.",
+      "quantity": "1",
+      "unitPrice": "600.00",
+      "taxRate": "7"
+    },
+    {
+      "description": "Fine-Art-Abzüge A3",
+      "quantity": "3",
+      "unit": "Stk.",
+      "unitPrice": "33.33",
+      "taxRate": "7"
+    }
+  ],
+  "payment": {
+    "bankName": "Beispielbank",
+    "accountName": "Lena Brandt",
+    "iban": "XX00 0000 0000 0000 0000 00",
+    "bic": "XXXXXXXXXXX",
+    "reference": "LB-2026-031"
+  },
+  "notes": "Vielen Dank für den schönen Auftrag.",
+  "labels": {
+    "invoice": "Rechnung",
+    "number": "Rechnungsnr.",
+    "issueDate": "Datum",
+    "dueDate": "Fällig am",
+    "paymentTerms": "Zahlungsziel",
+    "reference": "Projekt",
+    "from": "Von",
+    "billTo": "An",
+    "description": "Leistung",
+    "quantity": "Menge",
+    "unitPrice": "Einzelpreis",
+    "taxRate": "USt.",
+    "amount": "Betrag",
+    "subtotal": "Zwischensumme",
+    "tax": "USt.",
+    "totalDue": "Gesamtbetrag",
+    "amountDue": "Zu zahlen",
+    "taxSummary": "Umsatzsteuer",
+    "rate": "Satz",
+    "taxable": "Netto",
+    "payment": "Bankverbindung",
+    "bankName": "Bank",
+    "accountName": "Kontoinhaber",
+    "paymentReference": "Verwendungszweck",
+    "notes": "Hinweise",
+    "page": "Seite",
+    "of": "von"
+  },
+  "totals": { "net": "3049.99", "tax": "495.50", "total": "3545.49" }
+}

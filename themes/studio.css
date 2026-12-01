@@ -1,0 +1,126 @@
+/* Studio: heavy display type, numbered rows and one loud colour block. */
+:root {
+  --font-body: "Avenir Next", "Avenir", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Futura", "Avenir Next", "Century Gothic", "Helvetica Neue", Arial, sans-serif;
+  --ink: #0f0f0f;
+  --muted: #6e6e6e;
+  --rule: #e2e2e2;
+  --accent: #ff4f1a;
+  --on-accent: #0f0f0f;
+  --paper: #fff;
+  --desk: #1b1b1b;
+  --fs: 8.8pt;
+  --font-stamp: var(--font-display);
+}
+
+.t-studio .label,
+.t-studio .meta-row dt,
+.t-studio .items th,
+.t-studio .tax-summary th,
+.t-studio .tax-summary caption,
+.t-studio .pay-row dt,
+.t-studio .due-hero-label {
+  font-size: 6.8pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.t-studio .label { display: block; margin-bottom: 1.6mm; }
+
+.t-studio .masthead {
+  display: grid;
+  grid-template-columns: 1fr 62mm;
+  grid-template-rows: auto 1fr;
+  column-gap: 6mm;
+  margin-bottom: 5mm;
+}
+.t-studio .brand { grid-column: 1; grid-row: 1; font-family: var(--font-display); font-weight: 700; font-size: 11pt; letter-spacing: -0.01em; }
+.t-studio .titleblock { grid-column: 1; grid-row: 2; align-self: end; margin-top: 7mm; }
+.t-studio .doc-title {
+  font-family: var(--font-display);
+  font-size: 52pt;
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  text-transform: lowercase;
+}
+.t-studio .doc-title::after { content: "."; color: var(--accent); }
+.t-studio .doc-number { margin-top: 2.5mm; font-weight: 600; font-size: 10pt; letter-spacing: 0.02em; }
+.t-studio .due-hero {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 36mm;
+  padding: 4.5mm 5mm;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.t-studio .due-hero-label { color: var(--on-accent); }
+.t-studio .due-hero-amount {
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: 22pt;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-top: 2mm;
+}
+.t-studio .due-hero-date { margin-top: 1.5mm; font-weight: 600; font-size: 8pt; }
+.t-studio .stamp { right: 68mm; top: 0; border-width: 3px; border-radius: 0; font-family: var(--font-display); }
+
+.t-studio .meta-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm 10mm;
+  padding: 2.5mm 0;
+  border-top: 3px solid var(--ink);
+  margin-bottom: 5mm;
+}
+.t-studio .meta-row dd { margin-top: 0.6mm; font-weight: 600; }
+
+.t-studio .parties { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin-bottom: 7mm; }
+.t-studio .party-name { font-family: var(--font-display); font-size: 12pt; font-weight: 700; letter-spacing: -0.01em; }
+
+.t-studio .items { counter-reset: row; }
+.t-studio .items th { padding: 0 0 1.8mm; border-bottom: 3px solid var(--ink); }
+.t-studio .items td { padding: 2.2mm 0; border-bottom: 1px solid var(--rule); }
+.t-studio .items tbody tr { counter-increment: row; }
+.t-studio .items td.c-desc { padding-left: 9mm; position: relative; }
+.t-studio .items th.c-desc { padding-left: 9mm; }
+.t-studio .items td.c-desc::before {
+  content: counter(row, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 2.5mm;
+  font-size: 7.5pt;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.t-studio .item-desc { font-weight: 600; font-size: 9.5pt; }
+.t-studio .c-amt { font-weight: 700; }
+
+.t-studio .summary { margin-top: 4mm; }
+.t-studio .totals { width: 80mm; }
+.t-studio .totals-row { padding: 0.9mm 0; }
+.t-studio .totals-row--grand {
+  margin-top: 1.5mm;
+  padding: 2.5mm 4mm;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 12.5pt;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.t-studio .totals-row--balance { padding: 2mm 4mm; background: var(--accent); font-weight: 800; }
+.t-studio .tax-summary caption { padding-bottom: 1.2mm; }
+.t-studio .tax-summary th { padding-bottom: 1mm; border-bottom: 2px solid var(--ink); }
+.t-studio .tax-summary td { padding-top: 1mm; padding-bottom: 1mm; border-bottom: 1px solid var(--rule); }
+
+.t-studio .tax-note { margin-top: 5mm; padding: 2.5mm 4mm; border: 2px solid var(--ink); font-weight: 600; max-width: 130mm; }
+.t-studio .closing { margin-top: 6mm; }
+.t-studio .foot { margin-top: 10mm; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; font-size: 6.5pt; color: var(--ink); }
